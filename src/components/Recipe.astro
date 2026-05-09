@@ -1,0 +1,680 @@
+---
+interface Ingredient {
+  amount: string;
+  item: string;
+}
+
+interface Instruction {
+  title: string;
+  description: string;
+}
+
+interface Variation {
+  name: string;
+  description: string;
+  icon: string;
+}
+
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+  prepTime: string;
+  cookTime: string;
+  servings: string;
+  difficulty: string;
+  heroImage: string;
+  ingredients: Ingredient[];
+  instructions: Instruction[];
+  tip?: string;
+  variations?: Variation[];
+}
+
+const { 
+  title,
+  category,
+  description, 
+  prepTime, 
+  cookTime, 
+  servings,
+  difficulty,
+  heroImage,
+  ingredients, 
+  instructions,
+  tip,
+  variations = []
+} = Astro.props;
+---
+
+<article class="recipe-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="category-badge">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        {category}
+      </div>
+      
+      <h1 class="hero-title">{title}</h1>
+      
+      <div class="title-divider">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="#c17a4a" stroke-width="2"/>
+          <path d="M12 8V12L15 15" stroke="#c17a4a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      
+      <p class="hero-description">{description}</p>
+      
+      <div class="recipe-meta">
+        <div class="meta-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Prep Time</strong>
+            <p>{prepTime}</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6V12L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Cook Time</strong>
+            <p>{cookTime}</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>Servings</strong>
+            <p>{servings}</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>Difficulty</strong>
+            <p>{difficulty}</p>
+          </div>
+        </div>
+      </div>
+      
+      <a href="#ingredients" class="jump-button">
+        Jump to Recipe
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 3V13M8 13L12 9M8 13L4 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    
+    <div class="hero-image">
+      <img src={heroImage} alt={title} />
+    </div>
+  </section>
+
+  <!-- Recipe Content -->
+  <section class="recipe-content">
+    <div class="content-container">
+      <!-- Ingredients -->
+      <div class="ingredients-section" id="ingredients">
+        <div class="section-header">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z" stroke="#c17a4a" stroke-width="2"/>
+            <path d="M16 10V16L20 20" stroke="#c17a4a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2>Ingredients</h2>
+            <p class="section-subtitle">You probably have most of these!</p>
+          </div>
+        </div>
+        
+        <ul class="ingredients-list">
+          {ingredients.map((ingredient) => (
+            <li>
+              <span class="checkbox">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              <span class="ingredient-amount">{ingredient.amount}</span>
+              <span class="ingredient-item">{ingredient.item}</span>
+            </li>
+          ))}
+        </ul>
+        
+        {tip && (
+          <div class="tip-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#c17a4a"/>
+            </svg>
+            <div>
+              <strong>Tip</strong>
+              <p>{tip}</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Instructions -->
+      <div class="instructions-section">
+        <div class="section-header">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 16H24M8 8H24M8 24H16" stroke="#c17a4a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2>Instructions</h2>
+            <p class="section-subtitle">Let's make some magic happen ✨</p>
+          </div>
+        </div>
+        
+        <ol class="instructions-list">
+          {instructions.map((instruction, index) => (
+            <li>
+              <span class="step-number">{index + 1}</span>
+              <div class="step-content">
+                <h3>{instruction.title}</h3>
+                <p>{instruction.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variations -->
+  {variations.length > 0 && (
+    <section class="variations-section">
+      <div class="variations-container">
+        <div class="variations-header">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4L20 12L28 14L22 20L24 28L16 24L8 28L10 20L4 14L12 12L16 4Z" stroke="#c17a4a" stroke-width="2"/>
+          </svg>
+          <h2>Make it your own</h2>
+        </div>
+        
+        <div class="variations-grid">
+          {variations.map((variation) => (
+            <div class="variation-card">
+              <div class="variation-icon">{variation.icon}</div>
+              <h3>{variation.name}</h3>
+              <p>{variation.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Save Recipe -->
+  <section class="save-section">
+    <div class="save-container">
+      <div class="save-content">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 28L13.65 25.9C7.2 20.15 3 16.35 3 11.8C3 8.3 5.85 5.45 9.35 5.45C11.52 5.45 13.605 6.48 15 8.14C16.395 6.48 18.48 5.45 20.65 5.45C24.15 5.45 27 8.3 27 11.8C27 16.35 22.8 20.15 16.35 25.9L16 28Z" stroke="#c17a4a" stroke-width="2"/>
+        </svg>
+        <div>
+          <h3>Loved this recipe?</h3>
+          <p>Save it to your favorites so you can find it anytime.</p>
+        </div>
+      </div>
+      <button class="save-button">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 17.5L8.825 16.45C4.4 12.475 1.5 9.875 1.5 6.75C1.5 4.15 3.525 2.125 6.125 2.125C7.6 2.125 9.025 2.8 10 3.875C10.975 2.8 12.4 2.125 13.875 2.125C16.475 2.125 18.5 4.15 18.5 6.75C18.5 9.875 15.6 12.475 11.175 16.45L10 17.5Z" fill="currentColor"/>
+        </svg>
+        Save Recipe
+      </button>
+    </div>
+  </section>
+</article>
+
+<style>
+  .recipe-page {
+    background: var(--color-bg);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 80px);
+    background: var(--color-card);
+  }
+
+  .hero-content {
+    padding: 4rem 3rem 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 600px;
+    margin-left: auto;
+  }
+
+  .category-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    width: fit-content;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+  }
+
+  .title-divider {
+    margin: 1rem 0 1.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+  }
+
+  .recipe-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .meta-item svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .meta-item strong {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .meta-item p {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .jump-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .jump-button:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(193, 122, 74, 0.3);
+  }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Recipe Content */
+  .recipe-content {
+    padding: 4rem 2rem;
+  }
+
+  .content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-header svg {
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-text);
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--color-primary);
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Ingredients */
+  .ingredients-section {
+    position: sticky;
+    top: 100px;
+  }
+
+  .ingredients-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .ingredients-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .checkbox {
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .ingredient-amount {
+    font-weight: 600;
+    color: var(--color-text);
+    min-width: 80px;
+  }
+
+  .ingredient-item {
+    color: var(--color-text);
+  }
+
+  .tip-box {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #fff9f0;
+    border-left: 3px solid var(--color-primary);
+    border-radius: 8px;
+  }
+
+  .tip-box svg {
+    flex-shrink: 0;
+  }
+
+  .tip-box strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .tip-box p {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  /* Instructions */
+  .instructions-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .instructions-list li {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .step-number {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .step-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .step-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  /* Variations */
+  .variations-section {
+    background: white;
+    padding: 4rem 2rem;
+  }
+
+  .variations-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .variations-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .variations-header h2 {
+    font-size: 2.5rem;
+    color: var(--color-text);
+  }
+
+  .variations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .variation-card {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .variation-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    border-radius: 50%;
+  }
+
+  .variation-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .variation-card p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Save Section */
+  .save-section {
+    background: #fff9f0;
+    padding: 3rem 2rem;
+  }
+
+  .save-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .save-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .save-content svg {
+    flex-shrink: 0;
+  }
+
+  .save-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-text);
+  }
+
+  .save-content p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .save-button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .save-button:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(193, 122, 74, 0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-section {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+      padding: 3rem 2rem;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+    }
+
+    .content-container {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .ingredients-section {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+
+    .recipe-meta {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .save-container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .save-content {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

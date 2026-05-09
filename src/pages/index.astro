@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Recipe from '../components/Recipe.astro';
+
+const recipe = {
+  title: "Fluffy Pancakes",
+  category: "CLASSIC & EASY",
+  description: "Light, fluffy, and perfectly golden pancakes. A classic breakfast favorite the whole family will love.",
+  prepTime: "10 mins",
+  cookTime: "15 mins",
+  servings: "4",
+  difficulty: "Easy",
+  heroImage: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&q=80",
+  ingredients: [
+    { amount: "2 cups", item: "all-purpose flour" },
+    { amount: "2 tbsp", item: "granulated sugar" },
+    { amount: "2 tsp", item: "baking powder" },
+    { amount: "1/2 tsp", item: "baking soda" },
+    { amount: "1/2 tsp", item: "salt" },
+    { amount: "2 large", item: "eggs" },
+    { amount: "1 3/4 cups", item: "milk" },
+    { amount: "1/4 cup", item: "melted butter" },
+    { amount: "1 tsp", item: "vanilla extract" }
+  ],
+  instructions: [
+    {
+      title: "Mix Dry Ingredients",
+      description: "In a large bowl, whisk together the flour, sugar, baking powder, baking soda, and salt."
+    },
+    {
+      title: "Mix Wet Ingredients",
+      description: "In another bowl, whisk together the eggs, milk, melted butter, and vanilla extract."
+    },
+    {
+      title: "Combine",
+      description: "Pour the wet ingredients into the dry ingredients and gently stir until just combined. Do not overmix."
+    },
+    {
+      title: "Cook",
+      description: "Heat a non-stick skillet or griddle over medium heat. Lightly grease with butter or oil. Pour 1/4 cup of batter for each pancake. Cook until bubbles form on the surface and the edges look set, about 2-3 minutes. Flip and cook another 1-2 minutes."
+    },
+    {
+      title: "Serve & Enjoy",
+      description: "Serve warm with your favorite toppings. Maple syrup is always a good idea!"
+    }
+  ],
+  tip: "Don't overmix the batter! A few lumps are okay and make for extra fluffy pancakes.",
+  variations: [
+    {
+      name: "Chocolate Chip",
+      description: "Add 1/2 cup of chocolate chips to the batter.",
+      icon: "🍫"
+    },
+    {
+      name: "Blueberry Bliss",
+      description: "Fold in 1 cup of fresh blueberries.",
+      icon: "🫐"
+    },
+    {
+      name: "Banana Lovers",
+      description: "Add 1 mashed banana to the batter.",
+      icon: "🍌"
+    },
+    {
+      name: "Nutty",
+      description: "Top with chopped nuts for extra crunch.",
+      icon: "🥜"
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Fluffy Pancakes - Stacked Recipes"
+  description={recipe.description}
+>
+  <Header />
+  <Recipe {...recipe} />
+</BaseLayout>
